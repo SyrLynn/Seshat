@@ -6,7 +6,7 @@ Windows 字體查看工具，布局參考系統的「字元對應表」，字元
 
 [English](#english)
 
-![Seshat 主畫面：上方是字型選單，中間是字元格，下方是文字展示](docs/screenshot.png)
+![Seshat 主畫面：上方是字型選單，中間是字元格，下方是文字展示](docs/screenshot-zh.png)
 
 ## 功能
 
@@ -46,6 +46,8 @@ cargo build --release
 ## English
 
 A font viewer for Windows, laid out like the system's Character Map, with adjustable sizes for both the characters and a sample text. It is named after Seshat, the ancient Egyptian goddess of writing, mathematics and measurement.
+
+![Seshat main window: font list at the top, character grid in the middle, sample text below](docs/screenshot-en.png)
 
 ### Features
 
