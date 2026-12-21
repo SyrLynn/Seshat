@@ -1,0 +1,23 @@
+[package]
+name = "seshat"
+version = "0.1.0"
+edition = "2024"
+description = "A font viewer for Windows, laid out like Character Map"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/SyrLynn/Seshat"
+
+[dependencies]
+# Without `system_fonts`: a character the chosen font lacks must show as a box, not in another font.
+# Without `default_fonts`: the interface uses the system's 微軟正黑體 (670 KB smaller).
+eframe = { version = "0.38.0", default-features = false, features = ["accesskit", "clipboard", "glow"] }
+# Only to turn on color glyphs (Segoe UI Emoji).
+epaint = { version = "0.38.0", default-features = false, features = ["color_fonts"] }
+fontdb = { version = "0.24", default-features = false, features = ["std", "fs", "memmap"] }
+ttf-parser = "0.25"
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
