@@ -56,7 +56,7 @@ impl App {
             s.spacing.interact_size.y = 30.0;
             s.spacing.button_padding = Vec2::new(10.0, 4.0);
             s.spacing.scroll = egui::style::ScrollStyle {
-                bar_width: 32.0,
+                bar_width: 14.0, // like VS Code's editor
                 // Long lists would shrink the handle to a dot.
                 handle_min_length: 48.0,
                 ..egui::style::ScrollStyle::solid()

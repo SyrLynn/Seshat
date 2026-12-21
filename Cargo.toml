@@ -19,5 +19,8 @@ ttf-parser = "0.25"
 winresource = "0.1"
 
 [profile.release]
-lto = "thin"
+# As small as possible: 4.4 instead of 7.3 MB (measured 2026-12-22).
+lto = "fat"
 codegen-units = 1
+opt-level = "s"
+panic = "abort"

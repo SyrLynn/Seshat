@@ -18,7 +18,7 @@ impl Lang {
 
     pub fn load() -> Self {
         let saved = file().and_then(|f| std::fs::read_to_string(f).ok());
-        if saved.is_some_and(|s| s.trim() == "en") { Lang::En } else { Lang::Zh }
+        if saved.is_some_and(|s| s.trim() == "zh-TW") { Lang::Zh } else { Lang::En }
     }
 
     /// Failing only means the next start uses the old language.
