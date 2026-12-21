@@ -8,6 +8,10 @@ A font viewer for Windows, laid out like the system's Character Map, with adjust
 
 ![Seshat main window: font list at the top, character grid in the middle, sample text below](docs/screenshot-en.png)
 
+## Download
+
+Get the zip from [Releases](https://github.com/SyrLynn/Seshat/releases), extract it and run `seshat.exe`. No installation is needed.
+
 ## Features
 
 - **Font list**: every installed font, with each style (bold, italic, …) as its own entry, searchable by Chinese or English name.
@@ -48,6 +52,10 @@ Unless you explicitly state otherwise, any contribution intentionally submitted 
 Windows 字體查看工具，布局參考系統的「字元對應表」，字元和文字的顯示大小都可以調整。名稱取自古埃及掌管文字、數學與量測的女神 Seshat。
 
 ![Seshat 主畫面：上方是字型選單，中間是字元格，下方是文字展示](docs/screenshot-zh.png)
+
+### 下載
+
+到 [Releases](https://github.com/SyrLynn/Seshat/releases) 下載 zip，解壓縮後執行 `seshat.exe`，不需安裝。
 
 ### 功能
 

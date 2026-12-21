@@ -1,0 +1,31 @@
+# Pushing a tag such as v0.1.0 builds seshat.exe and publishes it as a GitHub release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the tag is the version in Cargo.toml
+        shell: bash
+        run: test "$GITHUB_REF_NAME" = "v$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)"
+      - name: Build
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          cargo build --release --locked
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zip = "Seshat-$env:GITHUB_REF_NAME-windows-x64.zip"
+          Compress-Archive -Path target/release/seshat.exe, LICENSE-APACHE, LICENSE-MIT, THIRD-PARTY-NOTICES.txt -DestinationPath $zip
+          gh release create $env:GITHUB_REF_NAME $zip --title "Seshat $env:GITHUB_REF_NAME" --notes-file docs/release-notes.md
